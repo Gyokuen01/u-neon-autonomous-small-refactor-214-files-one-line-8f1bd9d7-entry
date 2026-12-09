@@ -33,7 +33,9 @@ def main() -> int:
         written = f.read()
     assert written == text, "re-read mismatch"
     assert 1 <= len(written) <= 140 and written.strip()
-    print(f"wrote {path}: {len(written)} chars")
+    assert "\n" not in written and "\r" not in written, "entry must stay one line"
+    nbytes = len(written.encode("utf-8"))
+    print(f"wrote {path}: {len(written)} chars, {nbytes} bytes, single line")
     return 0
 
 
